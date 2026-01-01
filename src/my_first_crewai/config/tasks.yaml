@@ -1,0 +1,53 @@
+market_research_task:
+  description: >
+    Research the market for the startup idea: "{startup_idea}".
+    Identify target audience, market size, trends, customer pain points,
+    demand level, and future growth potential.
+  expected_output: >
+    A structured market research summary including market size,
+    customer segments, trends, and demand insights.
+  agent: market_research_agent
+
+competitor_research_task:
+  description: >
+    Identify competitors for the startup idea: "{startup_idea}".
+    Analyze at least 3–5 competitors, including their products,
+    pricing, strengths, weaknesses, and market positioning.
+    Clearly list pros and cons of each competitor.
+  expected_output: >
+    A competitor analysis report with a comparison table and
+    summarized pros and cons.
+  agent: competitor_research_agent
+
+analysis_task:
+  description: >
+    Analyze the market research and competitor analysis results.
+    Evaluate business feasibility, risks, opportunities, and
+    potential differentiation strategies for the startup idea.
+  expected_output: >
+    A strategic analysis covering feasibility, risks, opportunities,
+    and differentiation recommendations.
+  agent: analysis_agent
+  context:
+    - market_research_task
+    - competitor_research_task
+
+report_generation_task:
+  description: >
+    Generate a final professional business research report for the
+    startup idea: "{startup_idea}".
+    The report should include:
+    - Executive Summary
+    - Market Research Findings
+    - Competitor Analysis
+    - Strategic Analysis
+    - Final Recommendation
+    - generate in a clear, structured, and investor-friendly format 0f 500 to 100 words.
+  expected_output: >
+    A complete, well-structured, investor-ready business report
+    written in a professional tone.
+  agent: report_generation_agent
+  context:
+    - market_research_task
+    - competitor_research_task
+    - analysis_task
